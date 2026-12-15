@@ -1,83 +1,66 @@
 # Retail-End-to-End Data Preparation & Exploratory Analysis Project
 
-## Project Overview
-This project demonstrates an end-to-end data preparation and exploratory analysis workflow using the Online Retail dataset.
+This project looks at one year of sales data from an online gift retailer based in the UK. It cleans the data, checks its quality, and explains what the sales figures show about products, countries, and customers.
 
-The objective was to transform raw transactional data into clean, validated and analysis-ready information, followed by business analysis and reporting.
+## The Business Question
+Which products, countries, and customers bring in the most money, and what should the business do about it?
 
-The project follows a practical business workflow, from understanding the original dataset to delivering organised datasets, reports and visualisations.
+## Results at a Glance
+- **Sales:** About £10.6 million before returns, and about £9.75 million after returns.
+- **Orders:** 19,960 orders from 4,338 identified customers.
+- **Busiest season:** September to November, about a third of the year's sales.
+- **Biggest market:** The United Kingdom, about 85% of sales.
+- **Typical order:** £303 and 15 products. Large orders pull the average up.
+- **Returns:** About 8% of sales were reversed.
 
-## Business Objectives
-- Understand the structure and quality of raw business data.
-- Identify missing values, duplicates and unusual transactions.
-- Clean and standardise the dataset.
-- Validate the cleaning process and document decisions.
-- Analyse sales, products, customers and geographic performance.
-- Communicate meaningful business findings and recommendations.
-- Deliver organised datasets and business reports.
+For the full findings and recommendations, see the notebook, Section 9.
 
-## Dataset
-**Source:** UCI Machine Learning Repository — Online Retail
+## Project Contents
 
-**Dataset:** Online Retail.xlsx
+| File or folder | What it holds |
+| :--- | :--- |
+| `Retail_sales_Analysis.ipynb` | The full analysis, step by step, with comments. |
+| `Data/Raw_Dataset/` | The original data file. Download it from the link below. |
+| `Data/Processed_Dataset/` | Cleaned data, saved as compressed files. |
+| `Reports/` | One Excel workbook with the summary tables. |
+| `Reports/Figures/` | Charts used in the analysis. |
 
-The dataset contains transactional records from a UK-based online retailer between December 2010 and December 2011.
+## Data Source
+The data is the Online Retail dataset from the UCI Machine Learning Repository:
+https://archive.ics.uci.edu/dataset/352/online+retail
 
-Original dataset size: 541,909 rows and 8 columns.
+Download the Excel file and place it at `Data/Raw_Dataset/Online Retail.xlsx`.
 
-## Tools and Technologies
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-- Excel
-- Git and GitHub
+## How to Run the Project
 
-## Project Workflow
-1. **Introduction:** Define the business problem and project objectives.
-2. **Dataset Understanding:** Explore the dataset, source and data dictionary.
-3. **Data Loading:** Import libraries and load the original dataset.
-4. **Initial Inspection:** Examine dimensions, data types and column information.
-5. **Data Quality Assessment:** Identify missing values, duplicates and unusual records.
-6. **Data Cleaning:** Handle data-quality issues and standardise information.
-7. **Data Validation:** Verify cleaning decisions and check the resulting dataset.
-8. **Feature Engineering:** Create revenue, date and transaction-related features.
-9. **Exploratory Data Analysis:** Analyse sales, products, customers and geographic patterns.
-10. **Business Findings:** Summarise key findings and practical recommendations.
-11. **Export Deliverables:** Save cleaned datasets, reports and visualisations.
+1. Install Python and the libraries: `pandas`, `numpy`, `matplotlib`, `seaborn`, `openpyxl`.
+2. Download the dataset and place it in the folder shown above.
+3. Open the notebook in Jupyter.
+4. Choose **Kernel → Restart & Run All**.
 
-## Key Analysis Areas
-- Overall sales performance and order analysis
-- Monthly, daily and weekday sales trends
-- Product performance by quantity, revenue and order frequency
-- Geographic sales performance by country
-- Customer behaviour and RFM analysis
-- Returns, cancellations and transaction analysis
+The notebook finds its folders automatically, so it works on any computer as long as the folder structure is kept.
 
-## Deliverables
-The project produces:
-- Cleaned master dataset
-- Analysis-ready sales dataset
-- Returns and cancellations dataset
-- Excel business analysis report
-- Exported charts and visualisations
-- Documented data-cleaning and validation process
+## What the Notebook Covers
+1. Loading and checking the data.
+2. Finding and fixing data-quality issues.
+3. Cleaning the data, and keeping returns separate from sales.
+4. Exploring sales over time, products, countries, and customers.
+5. Scoring customers with RFM (recency, frequency, value).
+6. Exporting clean data and a summary workbook.
 
-## Key Findings
-- Eligible sales revenue totalled approximately £10.64 million across 19,960 orders.
-- November 2011 was the strongest month by revenue.
-- The United Kingdom was the dominant sales market.
-- Product performance varied depending on quantity sold, revenue and order frequency.
-- Customer spending and purchase frequency varied considerably.
-- Returns, cancellations and unusual transactions highlighted the importance of transaction-level validation.
+## Key Decisions
+- The raw data is never changed. All cleaning happens on a copy.
+- Returns and cancellations are kept, not deleted, so their effect can be measured.
+- Postage, bank fees, and adjustments are shown separately from products.
+- Rankings use net figures (after returns) wherever possible.
 
 ## Limitations
-- The dataset covers approximately one year of activity.
-- Some transactions have missing customer identifiers.
-- Customer-level analysis is limited to transactions with identifiable CustomerIDs.
-- Revenue figures represent eligible positive sales, not net revenue after returns and cancellations.
+- The data covers about one year.
+- About a quarter of sales have no customer ID.
+- The data shows what happened, not why.
+
+## Author
+Naiya Khalid. Built as a portfolio project in data analysis and Python.
 
 ## Repository Structure
 ```text
@@ -95,8 +78,3 @@ Retail-data-preparation-analysis-project/
 │
 └── README.md
 ```
-
-## Project Outcome
-This project demonstrates practical skills in data preparation, data cleaning, data validation, exploratory analysis and business reporting.
-
-It highlights how raw business data can be transformed into reliable datasets and meaningful insights that support better business understanding and decision-making.
