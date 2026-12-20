@@ -1,4 +1,4 @@
-# Retail Sales Analysis: Data Cleaning and Exploration (Python)
+# End-to-End Retail Sales Data Project (Python, Excel)
 
 This project looks at one year of sales from an online gift shop based in the UK. It cleans the data, checks its quality, and explains what the sales show about products, countries and customers.
 
